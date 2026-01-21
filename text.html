@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock Download</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{
+    background:#020617;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    color:#fff;
+}
+.card{
+    width:100%;
+    max-width:360px;
+    background:#020617;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 15px 35px rgba(0,0,0,.7);
+    text-align:center;
+}
+.icon{font-size:42px;margin-bottom:8px}
+h2{font-size:18px;margin-bottom:6px}
+p{font-size:13px;color:#94a3b8;margin-bottom:18px}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:600;
+}
+
+#signupBtn{
+    background:#facc15;
+    color:#000;
+}
+#downloadBtn{
+    margin-top:10px;
+    background:#1e293b;
+    color:#64748b;
+}
+#downloadBtn.active{
+    background:#22c55e;
+    color:#fff;
+}
+
+.progress{
+    height:6px;
+    background:#1e293b;
+    border-radius:6px;
+    overflow:hidden;
+    margin-top:14px;
+    display:none;
+}
+.progress span{
+    height:100%;
+    width:0%;
+    background:#22c55e;
+    display:block;
+    transition:1s linear;
+}
+#status{
+    font-size:12px;
+    margin-top:12px;
+    color:#cbd5f5;
+}
+
+/* POPUP CLOSE BLOCK */
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+.popup-box{
+    background:#020617;
+    width:90%;
+    max-width:320px;
+    padding:20px;
+    border-radius:16px;
+    text-align:center;
+}
+.popup-box h3{
+    font-size:16px;
+    margin-bottom:10px;
+}
+.popup-box p{
+    font-size:13px;
+    margin-bottom:15px;
+}
+.popup-box button{
+    background:#facc15;
+    color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="icon" id="icon">🔒</div>
+    <h2>Download Locked</h2>
+    <p>Sign up করে Unlock করুন</p>
+
+    <button id="signupBtn" onclick="firstSignup()">
+        Sign up করে Unlock করুন
+    </button>
+
+    <button id="downloadBtn" disabled onclick="openPopup()">
+        Download
+    </button>
+
+    <div class="progress" id="progress">
+        <span id="bar"></span>
+    </div>
+
+    <div id="status"></div>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h3>⚠️ Sign up সম্পন্ন হয়নি</h3>
+        <p>আপনার sign up সম্পন্ন হয়নি। দয়া করে sign up সম্পন্ন করুন।</p>
+        <button onclick="secondSignup()">Sign up করুন</button>
+    </div>
+</div>
+
+<script>
+let time = 10;
+let unlocked = false;
+
+/* 🔄 CHECK UNLOCK ON PAGE LOAD */
+window.onload = function(){
+    if(sessionStorage.getItem("unlocked")==="yes"){
+        unlockDownload(true);
+    }
+};
+
+/* FIRST SIGNUP */
+function firstSignup(){
+    if(unlocked) return;
+
+    // 🔥 Adsterra Direct Link #1
+    window.open("https://YOUR_ADSTERRA_DIRECT_LINK_1", "_blank");
+
+    document.getElementById("progress").style.display = "block";
+
+    let bar = document.getElementById("bar");
+    let status = document.getElementById("status");
+
+    let timer = setInterval(()=>{
+        time--;
+        bar.style.width = ((10-time)*10) + "%";
+        status.innerText = "Unlocking in " + time + "s...";
+
+        if(time<=0){
+            clearInterval(timer);
+            unlockDownload();
+        }
+    },1000);
+}
+
+/* 🔓 UNLOCK FUNCTION */
+function unlockDownload(fromStorage=false){
+    unlocked = true;
+    sessionStorage.setItem("unlocked","yes");
+
+    document.getElementById("icon").innerText = "🔓";
+    document.getElementById("status").innerText =
+        fromStorage ? "Already unlocked" : "Download unlocked";
+
+    let btn = document.getElementById("downloadBtn");
+    btn.disabled = false;
+    btn.classList.add("active");
+}
+
+/* DOWNLOAD CLICK */
+function openPopup(){
+    document.getElementById("popup").style.display = "flex";
+}
+
+/* SECOND SIGNUP */
+function secondSignup(){
+    // 🔥 Adsterra Direct Link #2
+    window.open("https://YOUR_ADSTERRA_DIRECT_LINK_2", "_blank");
+}
+
+/* BLOCK ESC */
+document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){e.preventDefault();}
+});
+</script>
+
+</body>
+</html>
